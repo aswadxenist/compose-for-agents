@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malaysian Wallet App Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .status-bar {
+            background: #0066cc;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .status-left {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .status-right {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .country-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 15px;
+            border-radius: 25px;
+            width: fit-content;
+            cursor: pointer;
+        }
+
+        .flag {
+            font-size: 24px;
+        }
+
+        .country-name {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .balance-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .balance-amount {
+            font-size: 48px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .eye-icon {
+            font-size: 28px;
+            cursor: pointer;
+            opacity: 0.8;
+        }
+
+        .check-icon {
+            width: 28px;
+            height: 28px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .view-details {
+            font-size: 14px;
+            opacity: 0.9;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #0066cc;
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quick-actions {
+            background: white;
+            margin: -20px 20px 20px 20px;
+            padding: 25px 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .quick-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .quick-action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .quick-action-icon {
+            width: 50px;
+            height: 50px;
+            background: #E8F2FF;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #0066cc;
+            margin: 0 auto;
+        }
+
+        .quick-action-label {
+            font-size: 12px;
+            color: #333;
+        }
+
+        .promo-cards {
+            display: flex;
+            gap: 10px;
+            margin: 20px;
+        }
+
+        .promo-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            flex: 1;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s;
+        }
+
+        .promo-card:active {
+            transform: scale(0.98);
+        }
+
+        .promo-badge {
+            background: #FF6B6B;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .promo-icon {
+            font-size: 32px;
+        }
+
+        .promo-content {
+            flex: 1;
+        }
+
+        .promo-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .promo-subtitle {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .promo-points {
+            color: #0066cc;
+            font-weight: 600;
+        }
+
+        .banner {
+            margin: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .banner img {
+            width: 100%;
+            display: block;
+        }
+
+        .banner-placeholder {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            padding: 40px;
+            text-align: left;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            position: relative;
+            min-height: 150px;
+        }
+
+        .banner-text {
+            max-width: 60%;
+        }
+
+        .banner-image-icon {
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            font-size: 80px;
+            opacity: 0.9;
+        }
+
+        .banner-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: #0066cc;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin: 20px;
+        }
+
+        .favorites-section {
+            margin: 20px;
+        }
+
+        .favorites-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .edit-btn {
+            color: #0066cc;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .favorite-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .favorite-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4A90E2, #357ABD);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: 15px;
+            background: #ff3b30;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+
+        .favorite-label {
+            font-size: 12px;
+            color: #333;
+        }
+
+        .bottom-nav {
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .nav-icon {
+            font-size: 24px;
+            color: #999;
+        }
+
+        .nav-item.active .nav-icon {
+            color: #0066cc;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .nav-item.active .nav-label {
+            color: #0066cc;
+        }
+
+        .scan-button {
+            width: 60px;
+            height: 60px;
+            background: #0066cc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: -30px;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+            cursor: pointer;
+        }
+
+        .scan-icon {
+            font-size: 32px;
+            color: white;
+        }
+
+        .content-wrapper {
+            padding-bottom: 80px;
+        }
+
+        .profile-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #ddd;
+        }
+
+        .badge-icon {
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 20px;
+            height: 20px;
+            background: #ffc107;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+    </style>
+</head>
+<body>
+    <div class="status-bar">
+        <div class="status-left">
+            <span>7:11</span>
+        </div>
+        <div class="status-right">
+            <span>4G</span>
+            <span>57%</span>
+        </div>
+    </div>
+
+    <div class="header">
+        <div class="profile-badge">
+            <div class="profile-img"></div>
+            <div class="badge-icon"></div>
+        </div>
+
+        <div class="country-selector">
+            <span class="flag">🇲🇾</span>
+            <span class="country-name">Malaysia</span>
+            <span>▼</span>
+            <span>🏢</span>
+        </div>
+
+        <div class="balance-section">
+            <span class="check-icon">✓</span>
+            <div class="balance-amount">
+                RM 4.58
+            </div>
+            <span class="eye-icon">👁</span>
+        </div>
+
+        <div class="view-details">
+            Lihat butiran baki →
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn-primary">
+                + Tambah nilai
+            </button>
+            <button class="btn-secondary">
+                Transaksi →
+            </button>
+        </div>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="quick-actions">
+            <div class="quick-actions-grid">
+                <div class="quick-action-item">
+                    <div class="quick-action-icon">📱</div>
+                    <div class="quick-action-label">Mohon</div>
+                </div>
+                <div class="quick-action-item">
+                    <div class="quick-action-icon">📊</div>
+                    <div class="quick-action-label">Aliran tunai</div>
+                </div>
+                <div class="quick-action-item">
+                    <div class="quick-action-icon">✈️</div>
+                    <div class="quick-action-label">Pindah</div>
+                </div>
+                <div class="quick-action-item">
+                    <div class="quick-action-icon">💳</div>
+                    <div class="quick-action-label">Semua kad</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="promo-cards">
+            <div class="promo-card">
+                <div class="promo-badge">RM</div>
+                <div class="promo-icon">🌱</div>
+                <div class="promo-content">
+                    <div class="promo-title">Jom tambah duit</div>
+                    <div class="promo-subtitle">Mula dari RM10 sahaja</div>
+                </div>
+            </div>
+            <div class="promo-card">
+                <div class="promo-icon">🎁</div>
+                <div class="promo-content">
+                    <div class="promo-title">GOrewards</div>
+                    <div class="promo-points">55 mata</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="banner">
+            <div class="banner-placeholder">
+                <div class="banner-text">
+                    Satu aplikasi untuk<br>
+                    <strong style="font-size: 24px; color: #ffc107;">SEMUA</strong><br>
+                    <strong style="font-size: 24px; color: #ffc107;">stesen minyak</strong>
+                </div>
+                <div class="banner-image-icon">⛽</div>
+            </div>
+        </div>
+
+        <div class="banner-dots">
+            <div class="dot"></div>
+            <div class="dot active"></div>
+            <div class="dot"></div>
+        </div>
+
+        <div class="favorites-section">
+            <div class="favorites-header">
+                <div class="section-title" style="margin: 0;">Disyorkan</div>
+            </div>
+            <div class="favorites-grid">
+                <div class="favorite-item">
+                    <div class="favorite-icon">
+                        <span class="badge">NEW</span>
+                        🎯
+                    </div>
+                    <div class="favorite-label">Goal City</div>
+                </div>
+                <div class="favorite-item">
+                    <div class="favorite-icon">
+                        <span class="badge" style="background: #ff3b30;">PUMP</span>
+                        ⛽
+                    </div>
+                    <div class="favorite-label">BUDI95</div>
+                </div>
+                <div class="favorite-item">
+                    <div class="favorite-icon">🔌</div>
+                    <div class="favorite-label">EV Charging</div>
+                </div>
+                <div class="favorite-item">
+                    <div class="favorite-icon">✈️</div>
+                    <div class="favorite-label">Travel Deals</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="favorites-section">
+            <div class="favorites-header">
+                <div class="section-title" style="margin: 0;">Kegemaran Saya</div>
+                <div class="edit-btn">Edit</div>
+            </div>
+            <div class="favorites-grid">
+                <div class="favorite-item">
+                    <div class="favorite-icon">📱</div>
+                    <div class="favorite-label">Reload</div>
+                </div>
+                <div class="favorite-item">
+                    <div class="favorite-icon">🛡️</div>
+                    <div class="favorite-label">Insurance</div>
+                </div>
+                <div class="favorite-item">
+                    <div class="favorite-icon">🎮</div>
+                    <div class="favorite-label">Games</div>
+                </div>
+                <div class="favorite-item">
+                    <div class="favorite-icon">💵</div>
+                    <div class="favorite-label">Send Money</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active">
+            <div class="nav-icon">🏠</div>
+            <div class="nav-label">Utama</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">🛒</div>
+            <div class="nav-label">Lazada</div>
+        </div>
+        <div class="nav-item">
+            <div class="scan-button">
+                <div class="scan-icon">⊡</div>
+            </div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">💰</div>
+            <div class="nav-label">GOfinance</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">📍</div>
+            <div class="nav-label">Near Me</div>
+        </div>
+    </div>
+
+    <script>
+        // Add click interactions with better feedback
+        document.querySelectorAll('.quick-action-item, .favorite-item, .promo-card, .nav-item, .btn-primary, .btn-secondary').forEach(item => {
+            item.addEventListener('click', function(e) {
+                this.style.transition = 'transform 0.1s';
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+
+                // Show action feedback for quick actions
+                if (this.classList.contains('quick-action-item') || this.classList.contains('favorite-item')) {
+                    const label = this.querySelector('.quick-action-label, .favorite-label').textContent;
+                    console.log(`Clicked: ${label}`);
+                }
+            });
+        });
+
+        // Balance visibility toggle
+        let balanceVisible = true;
+        document.querySelector('.eye-icon').addEventListener('click', function(e) {
+            e.stopPropagation();
+            const balanceAmount = document.querySelector('.balance-amount');
+            if (balanceVisible) {
+                balanceAmount.innerHTML = 'RM ••••';
+                this.style.opacity = '0.5';
+            } else {
+                balanceAmount.innerHTML = 'RM 4.58';
+                this.style.opacity = '0.8';
+            }
+            balanceVisible = !balanceVisible;
+        });
+
+        // Banner carousel with smooth transitions
+        let currentSlide = 1;
+        const dots = document.querySelectorAll('.dot');
+
+        // Dot click handlers
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                dots.forEach(d => d.classList.remove('active'));
+                dot.classList.add('active');
+                currentSlide = index;
+            });
+        });
+
+        // Auto-scroll banner
+        setInterval(() => {
+            dots.forEach(dot => dot.classList.remove('active'));
+            currentSlide = (currentSlide % 3) + 1;
+            dots[currentSlide - 1].classList.add('active');
+        }, 4000);
+
+        // Bottom navigation with active state
+        document.querySelectorAll('.bottom-nav .nav-item').forEach((item, index) => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.bottom-nav .nav-item').forEach(i => i.classList.remove('active'));
+                if (index !== 2) { // Don't activate scan button
+                    this.classList.add('active');
+
+                    // Log navigation
+                    const label = this.querySelector('.nav-label').textContent;
+                    console.log(`Navigated to: ${label}`);
+                }
+            });
+        });
+
+        // Scan button with QR code simulation
+        document.querySelector('.scan-button').addEventListener('click', function(e) {
+            e.stopPropagation();
+            this.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+                alert('🔍 Membuka pengimbas QR kod...\n\nIni adalah aplikasi demo. Dalam aplikasi sebenar, kamera akan dibuka untuk mengimbas kod QR.');
+            }, 150);
+        });
+
+        // Add to balance button
+        document.querySelector('.btn-primary').addEventListener('click', function() {
+            alert('💰 Tambah Nilai\n\nAnda akan diarahkan ke halaman tambah nilai.\n\nPilihan:\n- Transfer Bank\n- Kad Kredit/Debit\n- Online Banking');
+        });
+
+        // Transaction button
+        document.querySelector('.btn-secondary').addEventListener('click', function() {
+            alert('📊 Sejarah Transaksi\n\nMenunjukkan transaksi terkini anda...');
+        });
+
+        // View balance details
+        document.querySelector('.view-details').addEventListener('click', function() {
+            alert('💵 Butiran Baki\n\nBaki Tersedia: RM 4.58\nBaki Dipegang: RM 0.00\nJumlah: RM 4.58');
+        });
+
+        // Country selector
+        document.querySelector('.country-selector').addEventListener('click', function() {
+            alert('🌏 Pilih Negara\n\n🇲🇾 Malaysia (Semasa)\n🇸🇬 Singapore\n🇹🇭 Thailand\n🇻🇳 Vietnam\n🇵🇭 Philippines');
+        });
+
+        // Profile badge
+        document.querySelector('.profile-badge').addEventListener('click', function() {
+            alert('👤 Profil Pengguna\n\nNama: Pengguna Demo\nAkaun: Premium\nGOrewards: 55 mata');
+        });
+
+        // Smooth scroll behavior
+        document.querySelectorAll('button, .nav-item, .quick-action-item, .favorite-item').forEach(elem => {
+            elem.style.transition = 'all 0.2s ease';
+        });
+
+        // Add ripple effect on touch
+        document.addEventListener('click', function(e) {
+            const ripple = document.createElement('div');
+            ripple.style.position = 'fixed';
+            ripple.style.width = '20px';
+            ripple.style.height = '20px';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'rgba(0, 102, 204, 0.3)';
+            ripple.style.left = e.clientX - 10 + 'px';
+            ripple.style.top = e.clientY - 10 + 'px';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.animation = 'ripple 0.6s ease-out';
+            document.body.appendChild(ripple);
+
+            setTimeout(() => ripple.remove(), 600);
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        console.log('🎉 Malaysian Wallet App Clone Loaded Successfully!');
+        console.log('📱 This is a demonstration clone of a digital wallet interface.');
+    </script>
+</body>
+</html>
